@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika Hub — Zamonaviy Matematika Veb-ilovasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#16A34A',
+                            greenLight: '#22C55E',
+                            greenDark: '#15803D',
+                            black: '#0A0A0A',
+                            darkCard: '#111827',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #16A34A;
+            border-radius: 9999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-neutral-950 dark:bg-[#0A0A0A] dark:text-white selection:bg-green-600 selection:text-white">
+
+    <!-- XABARLAR QUTISI (Toast notification) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- KIRISH OYNASI (LOGIN SCREEN) -->
+    <div id="login-screen" class="min-h-screen flex flex-col justify-center items-center p-4 bg-white dark:bg-[#0A0A0A]">
+        <!-- Tema almashtirgich (Login sahifasida ham) -->
+        <button id="login-theme-btn" class="fixed top-5 right-5 p-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-950 dark:text-white hover:border-green-600 transition-colors cursor-pointer" title="Oq / Qora fon">
+            <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-green-400"></i>
+        </button>
+
+        <div class="w-full max-w-md border border-neutral-200 dark:border-neutral-800 rounded-3xl p-8 sm:p-10 shadow-sm bg-white dark:bg-[#111827] fade-in">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-neutral-950 dark:bg-green-600 flex items-center justify-center text-green-500 dark:text-white">
+                    <i data-lucide="sigma" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight">Matematika <span class="text-green-600 dark:text-green-400">Hub</span></h1>
+                    <p class="text-xs font-medium text-neutral-500 dark:text-neutral-400">Matematika • Algebra • Geometriya</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h2 class="text-xl font-bold mb-2">Xush kelibsiz!</h2>
+                <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    20 ta mavzu, har birida <strong>20 ta dinamik test</strong> (6 oson, 7 o'rtacha, 7 qiyin), to'liq formulalar ma'lumotnomasi va tenglama yechuvchi.
+                </p>
+            </div>
+
+            <!-- Faqat ISM so'raydigan kirish formasi -->
+            <form id="name-login-form" class="space-y-4">
+                <div>
+                    <label for="login-name-input" class="block text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 mb-2">Ismingizni kiriting</label>
+                    <input 
+                        type="text" 
+                        id="login-name-input" 
+                        placeholder="Masalan: Jasur" 
+                        autocomplete="name"
+                        required
+                        class="w-full px-4 py-3.5 rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:border-green-600 dark:focus:border-green-500 focus:outline-none font-semibold text-base transition-colors"
+                    >
+                </div>
+
+                <button type="submit" class="w-full flex items-center justify-center gap-2 bg-neutral-950 hover:bg-neutral-800 dark:bg-green-600 dark:hover:bg-green-500 text-white font-semibold py-3.5 px-5 rounded-2xl transition-all duration-200 active:scale-[0.98] cursor-pointer">
+                    <span>Kirish</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-600"></span> Tezkor kirish</span>
+                <span>Oq / Qora rejim mavjud</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASOSIY ILOVA (APP SHELL) -->
+    <div id="app-screen" class="hidden min-h-screen flex flex-col bg-white dark:bg-[#0A0A0A]">
+        
+        <!-- YUQORI PANEL (HEADER) -->
+        <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0A0A0A]/95 backdrop-blur border-b border-neutral-200 dark:border-neutral-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <!-- Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('dashboard')">
+                    <div class="w-9 h-9 rounded-xl bg-neutral-950 dark:bg-green-600 flex items-center justify-center text-green-500 dark:text-white">
+                        <i data-lucide="sigma" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-lg font-extrabold tracking-tight hidden sm:inline">Matematika <span class="text-green-600 dark:text-green-400">Hub</span></span>
+                </div>
+
+                <!-- O'ng tomon: Tema tugmasi + Profil + Chiqish -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Oq / Qora fon tugmasi -->
+                    <button id="theme-toggle-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 hover:border-green-600 dark:hover:border-green-500 text-xs sm:text-sm font-semibold transition-colors cursor-pointer" title="Oq fon / Qora fon">
+                        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-green-400"></i>
+                        <span class="hidden sm:inline dark:hidden">Qora fon</span>
+                        <span class="hidden sm:dark:inline">Oq fon</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 pl-2 border-l border-neutral-200 dark:border-neutral-800">
+                        <div id="user-avatar-badge" class="w-9 h-9 rounded-full bg-neutral-950 dark:bg-green-600 text-green-400 dark:text-white font-extrabold text-sm flex items-center justify-center border border-neutral-300 dark:border-neutral-700">U</div>
+                        <div class="hidden md:block text-left leading-tight">
+                            <div id="user-name" class="text-sm font-bold">Foydalanuvchi</div>
+                            <div class="text-xs text-neutral-500 dark:text-neutral-400">O'quvchi</div>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-neutral-100 hover:bg-neutral-950 hover:text-white dark:bg-neutral-900 dark:hover:bg-green-600 px-3 py-2 rounded-xl transition-colors cursor-pointer">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Chiqish</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- NAVIGATSIYA TABLARI -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2.5 overflow-x-auto">
+                <nav class="flex items-center gap-2 min-w-max">
+                    <button data-tab="dashboard" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-neutral-950 text-white dark:bg-green-600">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        Bosh sahifa
+                    </button>
+                    <button data-tab="quiz" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-all cursor-pointer">
+                        <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+                        Test (20 ta savol)
+                    </button>
+                    <button data-tab="formulas" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-all cursor-pointer">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        Formulalar
+                    </button>
+                    <button data-tab="solver" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-all cursor-pointer">
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        Kalkulyator
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ASOSIY KONTENT -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+            <!-- 1. BOSH SAHIFA (DASHBOARD) -->
+            <section id="tab-dashboard" class="tab-content fade-in space-y-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Salom, <span id="dash-greeting-name" class="text-green-600 dark:text-green-400">O'quvchi</span>!</h2>
+                        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">Har bir mavzuda 20 ta tasodifiy savol: 6 oson, 7 o'rtacha va 7 qiyin.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchTab('formulas')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-neutral-300 dark:border-neutral-700 font-semibold text-sm hover:border-green-600 transition-colors cursor-pointer">
+                            <i data-lucide="book-open" class="w-4 h-4 text-green-600 dark:text-green-400"></i>
+                            Formulalar
+                        </button>
+                        <button onclick="startTopicQuiz('barchasi-aralash', 'Aralash (Barcha mavzular)')" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-2.5 rounded-2xl text-sm transition-colors cursor-pointer">
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                            Aralash test (20 savol)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistika kartochkalari -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111827]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Jami ball</span>
+                            <div class="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-950 text-green-600 dark:text-green-400 flex items-center justify-center"><i data-lucide="trophy" class="w-4 h-4"></i></div>
+                        </div>
+                        <div id="stat-total-score" class="text-3xl font-extrabold">0</div>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111827]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Yechilgan</span>
+                            <div class="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center"><i data-lucide="check-square" class="w-4 h-4"></i></div>
+                        </div>
+                        <div id="stat-total-solved" class="text-3xl font-extrabold">0</div>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111827]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Aniqlik</span>
+                            <div class="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-950 text-green-600 dark:text-green-400 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></div>
+                        </div>
+                        <div id="stat-accuracy" class="text-3xl font-extrabold">0%</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-neutral-950 dark:bg-green-600 text-white">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-green-100">Eng yaxshi</span>
+                            <div class="w-8 h-8 rounded-lg bg-neutral-800 dark:bg-green-700 text-green-400 dark:text-white flex items-center justify-center"><i data-lucide="flame" class="w-4 h-4"></i></div>
+                        </div>
+                        <div id="stat-best-score" class="text-3xl font-extrabold">0</div>
+                    </div>
+                </div>
+
+                <!-- BARCHA MAVZULAR (Filter + 3 bo'lim) -->
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <h3 class="text-xl font-extrabold">Barcha mavzular (20 ta mavzu)</h3>
+                        <div class="flex flex-wrap gap-2" id="topic-category-filters">
+                            <button data-cat="barchasi" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-neutral-950 text-white dark:bg-green-600 cursor-pointer">Barchasi</button>
+                            <button data-cat="Matematika" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-neutral-300 dark:border-neutral-700 hover:border-green-600 cursor-pointer">Matematika</button>
+                            <button data-cat="Algebra" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-neutral-300 dark:border-neutral-700 hover:border-green-600 cursor-pointer">Algebra</button>
+                            <button data-cat="Geometriya" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-neutral-300 dark:border-neutral-700 hover:border-green-600 cursor-pointer">Geometriya</button>
+                        </div>
+                    </div>
+
+                    <div id="all-topics-container" class="space-y-8"></div>
+                </div>
+
+                <!-- Oxirgi test natijalari -->
+                <div class="space-y-3">
+                    <h3 class="text-lg font-extrabold">Oxirgi test natijalari</h3>
+                    <div class="border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden bg-white dark:bg-[#111827]">
+                        <div id="recent-results-list" class="divide-y divide-neutral-100 dark:divide-neutral-800">
+                            <div class="p-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
+                                Hozircha test natijalari yo'q. Yuqoridan istalgan mavzuni tanlab testni boshlang!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TEST OYNASI (20 TA SAVOL: 6 OSON, 7 O'RTACHA, 7 QIYIN) -->
+            <section id="tab-quiz" class="tab-content hidden fade-in">
+                <div id="quiz-empty-state" class="max-w-xl mx-auto text-center border border-neutral-200 dark:border-neutral-800 rounded-3xl p-8 bg-white dark:bg-[#111827]">
+                    <div class="w-14 h-14 rounded-2xl bg-green-50 dark:bg-green-950 text-green-600 dark:text-green-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="list-checks" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">Test boshlashga tayyormisiz?</h3>
+                    <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-6">Bosh sahifadan istalgan mavzuni tanlang yoki barcha mavzulardan aralash 20 talik testni boshlang.</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="startTopicQuiz('barchasi-aralash', 'Aralash (Barcha mavzular)')" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold cursor-pointer">Aralash testni boshlash</button>
+                        <button onclick="switchTab('dashboard')" class="px-5 py-3 rounded-2xl border border-neutral-300 dark:border-neutral-700 font-bold cursor-pointer">Mavzu tanlash</button>
+                    </div>
+                </div>
+
+                <!-- Faol test oynasi -->
+                <div id="quiz-active" class="hidden max-w-2xl mx-auto space-y-4">
+                    <div class="bg-neutral-950 dark:bg-[#111827] border border-neutral-800 text-white p-4 rounded-2xl space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-sm font-extrabold"><span id="q-current">1</span> / 20</span>
+                                <span id="q-diff-badge" class="text-xs px-2.5 py-0.5 rounded-lg font-bold bg-green-600 text-white">Oson</span>
+                                <span id="q-topic-label" class="text-xs text-neutral-400 font-medium hidden sm:inline"></span>
+                            </div>
+                            <div class="flex items-center gap-4 text-sm font-bold">
+                                <div class="flex items-center gap-1.5 text-green-400">
+                                    <i data-lucide="clock" class="w-4 h-4"></i>
+                                    <span id="q-timer">00:00</span>
+                                </div>
+                                <div>Ball: <span id="q-score" class="text-green-400">0</span></div>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-neutral-800 overflow-hidden">
+                            <div id="q-progress-bar" class="h-full bg-green-500 transition-all duration-300" style="width: 5%"></div>
+                        </div>
+                    </div>
+
+                    <div class="border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-10 bg-white dark:bg-[#111827] text-center">
+                        <div id="q-text" class="text-2xl sm:text-3xl font-extrabold mb-8 tracking-tight leading-snug">...</div>
+                        
+                        <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+                        <div id="q-feedback" class="hidden p-3.5 rounded-xl text-sm font-semibold mb-4"></div>
+
+                        <button id="q-next-btn" class="hidden w-full py-3.5 rounded-2xl bg-neutral-950 hover:bg-neutral-800 dark:bg-green-600 dark:hover:bg-green-500 text-white font-bold transition-colors cursor-pointer">
+                            Keyingi savol →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Yakuniy natija oynasi -->
+                <div id="quiz-result" class="hidden max-w-lg mx-auto border border-neutral-200 dark:border-neutral-800 rounded-3xl p-8 bg-white dark:bg-[#111827] text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-green-600 text-white flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="award" class="w-9 h-9"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-1">Test yakunlandi!</h3>
+                    <p id="res-topic-name" class="text-sm text-neutral-500 dark:text-neutral-400 mb-6"></p>
+
+                    <div class="grid grid-cols-3 gap-3 mb-5">
+                        <div class="p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                            <div class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">Jami ball</div>
+                            <div id="res-score" class="text-2xl font-extrabold text-green-600 dark:text-green-400">0</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                            <div class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">To'g'ri</div>
+                            <div id="res-correct" class="text-2xl font-extrabold">0/20</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                            <div class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">Vaqt</div>
+                            <div id="res-time" class="text-2xl font-extrabold">0s</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mb-6 text-xs font-bold">
+                        <div class="p-2.5 rounded-xl bg-green-50 dark:bg-green-950/50 text-green-700 dark:text-green-400">Oson: <span id="res-easy">0</span>/6</div>
+                        <div class="p-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200">O'rtacha: <span id="res-med">0</span>/7</div>
+                        <div class="p-2.5 rounded-xl bg-neutral-950 text-white">Qiyin: <span id="res-hard">0</span>/7</div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button id="retry-quiz-btn" class="flex-1 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-semibold cursor-pointer">Yangi savollar</button>
+                        <button onclick="switchTab('dashboard')" class="flex-1 py-3 rounded-2xl bg-neutral-950 dark:bg-neutral-800 hover:opacity-90 text-white font-semibold cursor-pointer">Bosh sahifa</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. FORMULALAR MA'LUMOTNOMASI -->
+            <section id="tab-formulas" class="tab-content hidden fade-in space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold">Formulalar ma'lumotnomasi</h2>
+                        <p class="text-sm text-neutral-600 dark:text-neutral-400">Algebra va Geometriyadagi barcha asosiy formulalar.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative flex-1 sm:w-64">
+                            <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input id="formula-search" type="text" placeholder="Formula qidirish..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#111827] focus:border-green-600 focus:outline-none text-sm font-medium">
+                        </div>
+                        <button data-fcat="Barchasi" class="fcat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-neutral-950 text-white dark:bg-green-600 cursor-pointer">Barchasi</button>
+                        <button data-fcat="Algebra" class="fcat-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-neutral-300 dark:border-neutral-700 cursor-pointer">Algebra</button>
+                        <button data-fcat="Geometriya" class="fcat-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-neutral-300 dark:border-neutral-700 cursor-pointer">Geometriya</button>
+                    </div>
+                </div>
+
+                <div id="formulas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- 4. KALKULYATOR VA TENGLAMA YECHUVCHI -->
+            <section id="tab-solver" class="tab-content hidden fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Kvadrat tenglama yechuvchi -->
+                    <div class="border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 bg-white dark:bg-[#111827] flex flex-col">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-neutral-950 dark:bg-green-600 text-green-400 dark:text-white flex items-center justify-center"><i data-lucide="function-square" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="text-lg font-extrabold">Kvadrat tenglama yechuvchi</h3>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">ax² + bx + c = 0</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div>
+                                <label class="block text-xs font-bold text-neutral-600 dark:text-neutral-400 mb-1">a</label>
+                                <input type="number" id="quad-a" value="1" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:border-green-600 focus:outline-none font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-neutral-600 dark:text-neutral-400 mb-1">b</label>
+                                <input type="number" id="quad-b" value="-5" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:border-green-600 focus:outline-none font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-neutral-600 dark:text-neutral-400 mb-1">c</label>
+                                <input type="number" id="quad-c" value="6" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:border-green-600 focus:outline-none font-semibold">
+                            </div>
+                        </div>
+
+                        <button id="solve-quad-btn" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold transition-colors cursor-pointer mb-5">
+                            Qadamma-qadam yechish
+                        </button>
+
+                        <div id="quad-output" class="flex-1 p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-sm space-y-2">
+                            Natija shu yerda ko'rsatiladi...
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Foiz hisoblagich -->
+                        <div class="border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 bg-white dark:bg-[#111827]">
+                            <h3 class="text-lg font-extrabold mb-4 flex items-center gap-2">
+                                <i data-lucide="percent" class="w-5 h-5 text-green-600 dark:text-green-400"></i>
+                                Foiz hisoblagich
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-2 text-sm font-medium mb-4">
+                                <input type="number" id="perc-num" placeholder="Son (masalan 200)" class="flex-1 min-w-[120px] px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:border-green-600 focus:outline-none font-semibold">
+                                <span>sonining</span>
+                                <input type="number" id="perc-val" placeholder="%" class="w-20 px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:border-green-600 focus:outline-none font-semibold">
+                                <span>% ni topish</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <button id="calc-perc-btn" class="px-5 py-2.5 rounded-xl bg-neutral-950 dark:bg-green-600 hover:opacity-90 text-white font-semibold cursor-pointer">Hisoblash</button>
+                                <div id="perc-result" class="text-xl font-extrabold text-green-600 dark:text-green-400">—</div>
+                            </div>
+                        </div>
+
+                        <!-- Oddiy Kalkulyator -->
+                        <div class="border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 bg-neutral-950 text-white">
+                            <div class="mb-4">
+                                <div id="calc-history" class="text-xs text-neutral-400 text-right h-4"></div>
+                                <input id="calc-display" type="text" readonly value="0" class="w-full bg-neutral-900 text-right text-3xl font-extrabold text-white px-4 py-3 rounded-2xl border border-neutral-800 focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button class="calc-btn bg-neutral-800 hover:bg-neutral-700 text-green-400 font-bold py-3 rounded-xl cursor-pointer" data-val="C">C</button>
+                                <button class="calc-btn bg-neutral-800 hover:bg-neutral-700 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="(">(</button>
+                                <button class="calc-btn bg-neutral-800 hover:bg-neutral-700 text-white font-bold py-3 rounded-xl cursor-pointer" data-val=")">)</button>
+                                <button class="calc-btn bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="/">÷</button>
+
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="7">7</button>
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="8">8</button>
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="9">9</button>
+                                <button class="calc-btn bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="*">×</button>
+
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="4">4</button>
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="5">5</button>
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="6">6</button>
+                                <button class="calc-btn bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="-">−</button>
+
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="1">1</button>
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="2">2</button>
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="3">3</button>
+                                <button class="calc-btn bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-xl cursor-pointer" data-val="+">+</button>
+
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer col-span-2" data-val="0">0</button>
+                                <button class="calc-btn bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl cursor-pointer" data-val=".">.</button>
+                                <button class="calc-btn bg-white hover:bg-neutral-200 text-neutral-950 font-extrabold py-3 rounded-xl cursor-pointer" data-val="=">=</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // --- TEMA (OQ FON / QORA FON) ---
+        const htmlEl = document.documentElement;
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                htmlEl.classList.add('dark');
+            } else {
+                htmlEl.classList.remove('dark');
+            }
+            try { localStorage.setItem('mathHubTheme', theme); } catch (e) {}
+            if (window.lucide) lucide.createIcons();
+        }
+        const savedTheme = (() => { try { return localStorage.getItem('mathHubTheme'); } catch (e) { return null; } })();
+        applyTheme(savedTheme || 'light');
+
+        function toggleTheme() {
+            applyTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark');
+        }
+        document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+        document.getElementById('login-theme-btn').addEventListener('click', toggleTheme);
+
+        // --- TOAST XABARLAR ---
+        window.showToast = (message, isError = false) => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium bg-neutral-950 text-white border-l-4 ${isError ? 'border-red-500' : 'border-green-500'} fade-in`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 250); }, 2800);
+        };
+
+        // --- STATISTIKA (localStorage) ---
+        let userStats = { totalScore: 0, totalSolved: 0, totalCorrect: 0, bestScore: 0, recentResults: [] };
+        try {
+            const s = localStorage.getItem('mathHubStats');
+            if (s) userStats = { ...userStats, ...JSON.parse(s) };
+        } catch (e) {}
+
+        function saveStats() {
+            try { localStorage.setItem('mathHubStats', JSON.stringify(userStats)); } catch (e) {}
+            renderDashboardStats();
+        }
+
+        // --- FAQAT ISM ORQALI KIRISH ---
+        function showApp(userName) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            document.getElementById('user-name').textContent = userName;
+            document.getElementById('dash-greeting-name').textContent = userName;
+            document.getElementById('user-avatar-badge').textContent = userName.charAt(0).toUpperCase();
+            renderDashboardStats();
+            lucide.createIcons();
+        }
+
+        function showLogin() {
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('login-name-input').value = '';
+            lucide.createIcons();
+        }
+
+        const savedUserName = (() => { try { return localStorage.getItem('mathHubUserName'); } catch (e) { return null; } })();
+        if (savedUserName) {
+            showApp(savedUserName);
+        }
+
+        document.getElementById('name-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('login-name-input').value.trim();
+            if (!name) {
+                showToast("Iltimos, ismingizni kiriting!", true);
+                return;
+            }
+            try { localStorage.setItem('mathHubUserName', name); } catch (err) {}
+            showApp(name);
+            showToast(`Xush kelibsiz, ${name}!`);
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            try { localStorage.removeItem('mathHubUserName'); } catch (err) {}
+            showLogin();
+        });
+
+        // --- TABLAR ---
+        window.switchTab = (tabName) => {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-neutral-950 text-white dark:bg-green-600';
+                } else {
+                    btn.className = 'nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-all cursor-pointer';
+                }
+            });
+            lucide.createIcons();
+        };
+        document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        // --- 20 TA MAVZU RO'YXATI ---
+        const TOPICS = [
+            // Matematika (6)
+            { id: 'natural', cat: 'Matematika', title: 'Natural sonlar va amallar', desc: 'Qo\'shish, ayirish, ko\'paytirish, bo\'lish', icon: 'plus-circle' },
+            { id: 'kasrlar', cat: 'Matematika', title: 'Kasrlar', desc: 'Oddiy kasrlar ustida amallar', icon: 'divide' },
+            { id: 'onli-kasr', cat: 'Matematika', title: 'O\'nli kasrlar', desc: 'O\'nli kasrlarni qo\'shish va ko\'paytirish', icon: 'hash' },
+            { id: 'foiz', cat: 'Matematika', title: 'Foizlar', desc: 'Sonning foizi va foiz bo\'yicha masalalar', icon: 'percent' },
+            { id: 'nisbat', cat: 'Matematika', title: 'Nisbat va proporsiya', desc: 'Noma\'lum hadni topish', icon: 'scale' },
+            { id: 'daraja-ildiz', cat: 'Matematika', title: 'Daraja va ildiz', desc: 'Kvadrat, kub va kvadrat ildiz', icon: 'radical' },
+            // Algebra (9)
+            { id: 'ifoda', cat: 'Algebra', title: 'Ifodalarni soddalashtirish', desc: 'Qisqa ko\'paytirish va qavslar', icon: 'sparkles' },
+            { id: 'chiziqli', cat: 'Algebra', title: 'Chiziqli tenglamalar', desc: 'ax + b = c ko\'rinishidagi tenglamalar', icon: 'equal' },
+            { id: 'kvadrat', cat: 'Algebra', title: 'Kvadrat tenglamalar', desc: 'Diskriminant va Viyet teoremasi', icon: 'function-square' },
+            { id: 'tengsizlik', cat: 'Algebra', title: 'Tengsizliklar', desc: 'Chiziqli tengsizliklarni yechish', icon: 'chevron-right' },
+            { id: 'funksiya', cat: 'Algebra', title: 'Funksiyalar va grafiklar', desc: 'Qiymat topish va koeffitsiyentlar', icon: 'trending-up' },
+            { id: 'progressiya', cat: 'Algebra', title: 'Progressiyalar', desc: 'Arifmetik va geometrik progressiya', icon: 'list-ordered' },
+            { id: 'logarifm', cat: 'Algebra', title: 'Logarifmlar', desc: 'Logarifm qiymati va xossalari', icon: 'superscript' },
+            { id: 'trigonometriya', cat: 'Algebra', title: 'Trigonometriya asoslari', desc: 'sin, cos, tg va asosiy ayniyat', icon: 'waves' },
+            { id: 'hosila-integral', cat: 'Algebra', title: 'Hosila va integral asoslari', desc: 'Darajali funksiyalar hosilasi', icon: 'activity' },
+            // Geometriya (5)
+            { id: 'uchburchak', cat: 'Geometriya', title: 'Uchburchaklar', desc: 'Yuza, perimetr va Pifagor teoremasi', icon: 'triangle' },
+            { id: 'tortburchak', cat: 'Geometriya', title: 'To\'rtburchaklar', desc: 'Kvadrat, romb, trapetsiya yuzasi', icon: 'square' },
+            { id: 'aylana', cat: 'Geometriya', title: 'Aylana va doira', desc: 'Uzunlik, yuza va radius', icon: 'circle' },
+            { id: 'kopburchak', cat: 'Geometriya', title: 'Ko\'pburchaklar', desc: 'Ichki burchaklar yig\'indisi', icon: 'hexagon' },
+            { id: 'fazoviy', cat: 'Geometriya', title: 'Fazoviy jismlar', desc: 'Kub, parallelepiped, silindr, shar', icon: 'box' }
+        ];
+
+        function renderTopics(filterCat = 'barchasi') {
+            const container = document.getElementById('all-topics-container');
+            const cats = filterCat === 'barchasi' ? ['Matematika', 'Algebra', 'Geometriya'] : [filterCat];
+            container.innerHTML = cats.map(cat => {
+                const items = TOPICS.filter(t => t.cat === cat);
+                return `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+                            <h4 class="text-base font-extrabold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">${cat} (${items.length} ta mavzu)</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            ${items.map(t => `
+                                <button onclick="startTopicQuiz('${t.id}', '${t.title.replace(/'/g, "\\'")}')" class="p-4 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111827] hover:border-green-600 dark:hover:border-green-500 flex items-start justify-between gap-3 text-left transition-all group cursor-pointer">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 shrink-0 rounded-xl bg-neutral-100 dark:bg-neutral-800 group-hover:bg-green-600 group-hover:text-white flex items-center justify-center transition-colors">
+                                            <i data-lucide="${t.icon}" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-sm group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">${t.title}</div>
+                                            <div class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">${t.desc}</div>
+                                            <div class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-green-600 dark:text-green-400">
+                                                20 savol (6/7/7)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400 group-hover:text-green-600 shrink-0 mt-1"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-filter-btn').forEach(b => {
+                    b.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-neutral-300 dark:border-neutral-700 hover:border-green-600 cursor-pointer';
+                });
+                btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-neutral-950 text-white dark:bg-green-600 cursor-pointer';
+                renderTopics(btn.dataset.cat);
+            });
+        });
+
+        function renderDashboardStats() {
+            document.getElementById('stat-total-score').textContent = userStats.totalScore || 0;
+            document.getElementById('stat-total-solved').textContent = userStats.totalSolved || 0;
+            const acc = userStats.totalSolved > 0 ? Math.round((userStats.totalCorrect / userStats.totalSolved) * 100) : 0;
+            document.getElementById('stat-accuracy').textContent = acc + '%';
+            document.getElementById('stat-best-score').textContent = userStats.bestScore || 0;
+
+            const list = document.getElementById('recent-results-list');
+            const results = userStats.recentResults || [];
+            if (!results.length) {
+                list.innerHTML = `<div class="p-8 text-center text-sm text-neutral-500 dark:text-neutral-400">Hozircha test natijalari yo'q. Yuqoridan istalgan mavzuni tanlab testni boshlang!</div>`;
+                return;
+            }
+            list.innerHTML = results.map(r => `
+                <div class="p-4 flex items-center justify-between gap-4 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-green-50 dark:bg-green-950 text-green-600 dark:text-green-400 font-extrabold text-sm flex items-center justify-center">+${r.score}</div>
+                        <div>
+                            <div class="text-sm font-bold">${r.topic}</div>
+                            <div class="text-xs text-neutral-500 dark:text-neutral-400">${r.date}</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-bold">${r.correct}/20 to'g'ri</div>
+                        <div class="text-xs text-neutral-500 dark:text-neutral-400">${r.time}s</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- DINAMIK SAVOL GENERATORI (20 TA: 6 OSON, 7 O'RTACHA, 7 QIYIN) ---
+        const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+        const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
+
+        function makeOptions(correct, isFloat = false) {
+            const set = new Set([String(correct)]);
+            let tries = 0;
+            while (set.size < 4 && tries < 40) {
+                tries++;
+                let delta = r(-10, 10);
+                if (delta === 0) delta = r(1, 5);
+                let val = isFloat ? Number((correct + delta * 0.5).toFixed(2)) : correct + delta;
+                if (val < 0 && correct >= 0) val = Math.abs(val) + 1;
+                set.add(String(val));
+            }
+            return shuffle(Array.from(set));
+        }
+
+        function generateSingleQuestion(topicId, diff) {
+            const actual = topicId === 'barchasi-aralash' ? TOPICS[r(0, TOPICS.length - 1)].id : topicId;
+            const dMult = diff === 'oson' ? 1 : diff === 'ortacha' ? 2 : 4;
+            let text = '', ans = 0, isFloat = false;
+
+            switch (actual) {
+                case 'natural': {
+                    const a = r(5 * dMult, 25 * dMult), b = r(3 * dMult, 15 * dMult);
+                    const op = diff === 'oson' ? ['+', '-'][r(0, 1)] : ['+', '-', '×'][r(0, 2)];
+                    if (op === '+') { ans = a + b; text = `${a} + ${b} = ?`; }
+                    else if (op === '-') { ans = a + b - b; text = `${a + b} − ${b} = ?`; }
+                    else { ans = a * b; text = `${a} × ${b} = ?`; }
+                    break;
+                }
+                case 'kasrlar': {
+                    const den = diff === 'oson' ? r(2, 6) : r(3, 10);
+                    const n1 = r(1, den + 2), n2 = r(1, den + 2);
+                    ans = Number(((n1 + n2) / den).toFixed(2));
+                    text = `${n1}/${den} + ${n2}/${den} ning qiymatini toping (o'nli ko'rinishda)`;
+                    isFloat = true;
+                    break;
+                }
+                case 'onli-kasr': {
+                    const a = r(1, 15 * dMult) / 2, b = r(1, 10 * dMult) / 2;
+                    ans = Number((a + b).toFixed(1));
+                    text = `${a} + ${b} = ?`;
+                    isFloat = true;
+                    break;
+                }
+                case 'foiz': {
+                    const p = diff === 'oson' ? [10, 20, 25, 50][r(0, 3)] : diff === 'ortacha' ? [15, 30, 40, 75][r(0, 3)] : r(12, 85);
+                    const base = r(2, 10) * 20 * (diff === 'qiyin' ? 2 : 1);
+                    ans = Number(((base * p) / 100).toFixed(2));
+                    text = `${base} sonining ${p}% ni toping`;
+                    isFloat = !Number.isInteger(ans);
+                    break;
+                }
+                case 'nisbat': {
+                    const k = r(2, 6 * dMult), a = r(2, 7), b = r(2, 9);
+                    ans = b * k;
+                    text = `${a} : ${b} = ${a * k} : x  proporsiyadan x ni toping`;
+                    break;
+                }
+                case 'daraja-ildiz': {
+                    if (r(0, 1) === 0) {
+                        const base = r(2, diff === 'oson' ? 8 : 15);
+                        ans = base * base;
+                        text = `${base}² = ?`;
+                    } else {
+                        const root = r(2, diff === 'oson' ? 9 : 18);
+                        ans = root;
+                        text = `√${root * root} = ?`;
+                    }
+                    break;
+                }
+                case 'ifoda': {
+                    const x = r(1, 5 * dMult), a = r(2, 6), b = r(1, 9);
+                    ans = a * x + b;
+                    text = `x = ${x} bo'lsa, ${a}x + ${b} ifodaning qiymatini toping`;
+                    break;
+                }
+                case 'chiziqli': {
+                    const x = r(2, 12 * dMult), a = r(2, 8), b = r(1, 20);
+                    ans = x;
+                    text = `${a}x + ${b} = ${a * x + b}  tenglamani yeching (x = ?)`;
+                    break;
+                }
+                case 'kvadrat': {
+                    const x1 = r(1, 5 * dMult), x2 = r(1, 6 * dMult);
+                    const sum = x1 + x2, prod = x1 * x2;
+                    ans = diff === 'oson' ? sum : prod;
+                    text = diff === 'oson'
+                        ? `x² − ${sum}x + ${prod} = 0 tenglama ildizlari yig'indisini toping`
+                        : `x² − ${sum}x + ${prod} = 0 tenglama ildizlari ko'paytmasini toping`;
+                    break;
+                }
+                case 'tengsizlik': {
+                    const a = r(2, 5), b = r(1, 10), x = r(2, 8 * dMult);
+                    ans = x + 1;
+                    text = `${a}x − ${b} > ${a * x - b} tengsizlikni qanoatlantiruvchi eng kichik butun sonni toping`;
+                    break;
+                }
+                case 'funksiya': {
+                    const k = r(2, 6), b = r(-5, 10), x = r(1, 6 * dMult);
+                    ans = k * x + b;
+                    text = `f(x) = ${k}x ${b >= 0 ? '+' : '−'} ${Math.abs(b)} bo'lsa, f(${x}) = ?`;
+                    break;
+                }
+                case 'progressiya': {
+                    const a1 = r(1, 10), d = r(2, 6), n = diff === 'oson' ? r(3, 6) : r(7, 15);
+                    ans = a1 + (n - 1) * d;
+                    text = `Arifmetik progressiyada a₁ = ${a1}, d = ${d}. a_${n} ni toping`;
+                    break;
+                }
+                case 'logarifm': {
+                    const base = [2, 3, 5, 10][r(0, diff === 'oson' ? 1 : 3)];
+                    const exp = r(1, diff === 'oson' ? 3 : 4);
+                    ans = exp;
+                    text = `log_${base}(${Math.pow(base, exp)}) = ?`;
+                    break;
+                }
+                case 'trigonometriya': {
+                    const q = [
+                        { t: 'sin²α + cos²α = ?', a: 1 },
+                        { t: '2·sin(30°) = ?', a: 1 },
+                        { t: '2·cos(60°) = ?', a: 1 },
+                        { t: 'tg(45°) + ctg(45°) = ?', a: 2 },
+                        { t: 'sin(90°) + cos(0°) = ?', a: 2 },
+                        { t: '4·sin(30°) + 2·tg(45°) = ?', a: 4 }
+                    ];
+                    const pick = q[r(0, q.length - 1)];
+                    text = pick.t; ans = pick.a;
+                    break;
+                }
+                case 'hosila-integral': {
+                    const a = r(2, 6), n = r(2, 4), x = r(1, 3);
+                    ans = a * n * Math.pow(x, n - 1);
+                    text = `f(x) = ${a}x^${n} bo'lsa, f'(${x}) ni toping`;
+                    break;
+                }
+                case 'uchburchak': {
+                    const a = r(4, 14 * dMult), h = r(2, 10 * dMult);
+                    ans = (a * h) / 2;
+                    text = `Asosi ${a}, balandligi ${h} bo'lgan uchburchak yuzini toping`;
+                    isFloat = !Number.isInteger(ans);
+                    break;
+                }
+                case 'tortburchak': {
+                    const a = r(3, 12 * dMult), b = r(2, 10 * dMult);
+                    if (r(0, 1) === 0) { ans = a * b; text = `Tomonlari ${a} va ${b} bo'lgan to'g'ri to'rtburchak yuzini toping`; }
+                    else { ans = 2 * (a + b); text = `Tomonlari ${a} va ${b} bo'lgan to'g'ri to'rtburchak perimetrini toping`; }
+                    break;
+                }
+                case 'aylana': {
+                    const rad = r(2, 12 * dMult);
+                    ans = 2 * rad;
+                    text = `Radiusi ${rad} bo'lgan aylananing diametrini toping (yoki L/π)`;
+                    break;
+                }
+                case 'kopburchak': {
+                    const n = r(3, diff === 'oson' ? 6 : 12);
+                    ans = (n - 2) * 180;
+                    text = `${n}-burchakning ichki burchaklari yig'indisini toping (gradusda)`;
+                    break;
+                }
+                case 'fazoviy': {
+                    const a = r(2, diff === 'oson' ? 6 : 10);
+                    ans = a * a * a;
+                    text = `Qirrasi ${a} ga teng bo'lgan kubning hajmini toping`;
+                    break;
+                }
+                default: {
+                    const a = r(2, 20), b = r(2, 20);
+                    ans = a + b; text = `${a} + ${b} = ?`;
+                }
+            }
+            return {
+                text,
+                answer: String(ans),
+                diff,
+                options: makeOptions(ans, isFloat)
+            };
+        }
+
+        // --- TEST BOSHQARUVI ---
+        let currentTopicId = 'barchasi-aralash';
+        let currentTopicTitle = 'Aralash';
+        let quizQuestions = [];
+        let qIndex = 0, qScore = 0, qCorrect = 0;
+        let diffCorrect = { oson: 0, ortacha: 0, qiyin: 0 };
+        let qSeconds = 0, qTimer = null;
+
+        window.startTopicQuiz = (topicId, topicTitle) => {
+            currentTopicId = topicId;
+            currentTopicTitle = topicTitle;
+
+            quizQuestions = [
+                ...Array.from({ length: 6 }, () => generateSingleQuestion(topicId, 'oson')),
+                ...Array.from({ length: 7 }, () => generateSingleQuestion(topicId, 'ortacha')),
+                ...Array.from({ length: 7 }, () => generateSingleQuestion(topicId, 'qiyin'))
+            ];
+
+            qIndex = 0; qScore = 0; qCorrect = 0; qSeconds = 0;
+            diffCorrect = { oson: 0, ortacha: 0, qiyin: 0 };
+
+            switchTab('quiz');
+            document.getElementById('quiz-empty-state').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            document.getElementById('q-topic-label').textContent = topicTitle;
+            document.getElementById('q-score').textContent = '0';
+
+            clearInterval(qTimer);
+            qTimer = setInterval(() => {
+                qSeconds++;
+                document.getElementById('q-timer').textContent = `${String(Math.floor(qSeconds / 60)).padStart(2, '0')}:${String(qSeconds % 60).padStart(2, '0')}`;
+            }, 1000);
+
+            showQuestion();
+        };
+
+        document.getElementById('retry-quiz-btn').addEventListener('click', () => startTopicQuiz(currentTopicId, currentTopicTitle));
+
+        function showQuestion() {
+            const q = quizQuestions[qIndex];
+            document.getElementById('q-current').textContent = qIndex + 1;
+            document.getElementById('q-progress-bar').style.width = `${((qIndex + 1) / 20) * 100}%`;
+
+            const badge = document.getElementById('q-diff-badge');
+            if (q.diff === 'oson') { badge.textContent = 'Oson'; badge.className = 'text-xs px-2.5 py-0.5 rounded-lg font-bold bg-green-600 text-white'; }
+            else if (q.diff === 'ortacha') { badge.textContent = "O'rtacha"; badge.className = 'text-xs px-2.5 py-0.5 rounded-lg font-bold bg-neutral-700 text-white'; }
+            else { badge.textContent = 'Qiyin'; badge.className = 'text-xs px-2.5 py-0.5 rounded-lg font-bold bg-white text-neutral-950'; }
+
+            document.getElementById('q-text').textContent = q.text;
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+
+            const opts = document.getElementById('q-options');
+            opts.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'py-4 px-5 rounded-2xl border-2 border-neutral-200 dark:border-neutral-700 hover:border-green-600 font-extrabold text-lg transition-all cursor-pointer bg-white dark:bg-neutral-900';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(opt, q, btn);
+                opts.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selected, q, btn) {
+            document.querySelectorAll('#q-options button').forEach(b => b.disabled = true);
+            const fb = document.getElementById('q-feedback');
+            fb.classList.remove('hidden');
+
+            if (String(selected) === String(q.answer)) {
+                btn.className = 'py-4 px-5 rounded-2xl border-2 border-green-600 bg-green-600 font-extrabold text-lg text-white';
+                const pts = q.diff === 'oson' ? 5 : q.diff === 'ortacha' ? 10 : 15;
+                qScore += pts; qCorrect++; diffCorrect[q.diff]++;
+                document.getElementById('q-score').textContent = qScore;
+                fb.className = 'p-3.5 rounded-xl text-sm font-semibold mb-4 bg-green-50 dark:bg-green-950 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800';
+                fb.textContent = `To'g'ri! (+${pts} ball)`;
+            } else {
+                btn.className = 'py-4 px-5 rounded-2xl border-2 border-neutral-950 bg-neutral-950 font-extrabold text-lg text-white';
+                fb.className = 'p-3.5 rounded-xl text-sm font-semibold mb-4 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700';
+                fb.textContent = `Noto'g'ri. To'g'ri javob: ${q.answer}`;
+            }
+            document.getElementById('q-next-btn').classList.remove('hidden');
+        }
+
+        document.getElementById('q-next-btn').addEventListener('click', () => {
+            qIndex++;
+            if (qIndex < 20) showQuestion();
+            else finishQuiz();
+        });
+
+        function finishQuiz() {
+            clearInterval(qTimer);
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('res-topic-name').textContent = currentTopicTitle;
+            document.getElementById('res-score').textContent = qScore;
+            document.getElementById('res-correct').textContent = `${qCorrect}/20`;
+            document.getElementById('res-time').textContent = `${qSeconds}s`;
+            document.getElementById('res-easy').textContent = diffCorrect.oson;
+            document.getElementById('res-med').textContent = diffCorrect.ortacha;
+            document.getElementById('res-hard').textContent = diffCorrect.qiyin;
+
+            userStats.totalScore += qScore;
+            userStats.totalSolved += 20;
+            userStats.totalCorrect += qCorrect;
+            if (qScore > userStats.bestScore) userStats.bestScore = qScore;
+            userStats.recentResults = [{
+                topic: currentTopicTitle, score: qScore, correct: qCorrect, time: qSeconds,
+                date: new Date().toLocaleDateString('uz-UZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+            }, ...(userStats.recentResults || [])].slice(0, 10);
+            saveStats();
+        }
+
+        // --- FORMULALAR (ALGEBRA + GEOMETRIYA TO'LIQ) ---
+        const FORMULAS = [
+            // Algebra
+            { cat: 'Algebra', title: "Yig'indining kvadrati", expr: '(a + b)² = a² + 2ab + b²', desc: "Qisqa ko'paytirish formulasi" },
+            { cat: 'Algebra', title: 'Ayirmaning kvadrati', expr: '(a − b)² = a² − 2ab + b²', desc: "Qisqa ko'paytirish formulasi" },
+            { cat: 'Algebra', title: 'Kvadratlar ayirmasi', expr: 'a² − b² = (a − b)(a + b)', desc: "Ko'paytuvchilarga ajratish" },
+            { cat: 'Algebra', title: "Yig'indining kubi", expr: '(a + b)³ = a³ + 3a²b + 3ab² + b³', desc: "Qisqa ko'paytirish formulasi" },
+            { cat: 'Algebra', title: 'Kublar ayirmasi', expr: 'a³ − b³ = (a − b)(a² + ab + b²)', desc: "Ko'paytuvchilarga ajratish" },
+            { cat: 'Algebra', title: 'Daraja xossalari', expr: 'aᵐ · aⁿ = aᵐ⁺ⁿ,  (aᵐ)ⁿ = aᵐ·ⁿ', desc: "Bir xil asosli darajalar" },
+            { cat: 'Algebra', title: 'Ildiz xossalari', expr: '√(a·b) = √a · √b,  √(a²) = |a|', desc: "Kvadrat ildiz qoidalari" },
+            { cat: 'Algebra', title: 'Kvadrat tenglama', expr: 'x₁,₂ = (−b ± √D) / 2a,  D = b² − 4ac', desc: "Diskriminant orqali yechish" },
+            { cat: 'Algebra', title: 'Viyet teoremasi', expr: 'x₁ + x₂ = −b/a,  x₁·x₂ = c/a', desc: "Ildizlar xossasi" },
+            { cat: 'Algebra', title: 'Arifmetik progressiya', expr: 'aₙ = a₁ + d(n − 1),  Sₙ = ((a₁+aₙ)/2)·n', desc: "n-had va yig'indi" },
+            { cat: 'Algebra', title: 'Geometrik progressiya', expr: 'bₙ = b₁·qⁿ⁻¹,  Sₙ = b₁(qⁿ−1)/(q−1)', desc: "n-had va yig'indi" },
+            { cat: 'Algebra', title: 'Logarifm xossalari', expr: 'logₐ(bc) = logₐb + logₐc,  logₐbᵏ = k·logₐb', desc: "Asosiy logarifmik qoidalar" },
+            { cat: 'Algebra', title: 'Asosiy trigonometrik ayniyat', expr: 'sin²α + cos²α = 1,  tgα = sinα/cosα', desc: "Trigonometriya asosi" },
+            { cat: 'Algebra', title: "Qo'shish formulalari", expr: 'sin(α+β) = sinα·cosβ + cosα·sinβ', desc: "Ikki burchak yig'indisi" },
+            { cat: 'Algebra', title: 'Asosiy hosilalar', expr: "(xⁿ)' = n·xⁿ⁻¹,  (sinx)' = cosx,  (eˣ)' = eˣ", desc: "Hosila jadvali" },
+            { cat: 'Algebra', title: 'Asosiy integrallar', expr: '∫xⁿdx = xⁿ⁺¹/(n+1) + C  (n ≠ −1)', desc: "Boshlang'ich funksiya" },
+            // Geometriya
+            { cat: 'Geometriya', title: 'Pifagor teoremasi', expr: 'a² + b² = c²', desc: "To'g'ri burchakli uchburchak" },
+            { cat: 'Geometriya', title: 'Uchburchak yuzi', expr: 'S = ½·a·h = ½·a·b·sinγ', desc: "Asos va balandlik / sinus" },
+            { cat: 'Geometriya', title: 'Geron formulasi', expr: 'S = √(p(p−a)(p−b)(p−c))', desc: "p = (a+b+c)/2 yarim perimetr" },
+            { cat: 'Geometriya', title: 'Sinuslar teoremasi', expr: 'a/sinα = b/sinβ = c/sinγ = 2R', desc: "Tashqi chizilgan aylana radiusi R" },
+            { cat: 'Geometriya', title: 'Kosinuslar teoremasi', expr: 'c² = a² + b² − 2ab·cosγ', desc: "Ixtiyoriy uchburchak tomoni" },
+            { cat: 'Geometriya', title: "Kvadrat va to'g'ri to'rtburchak", expr: 'S = a²,  P = 4a  |  S = ab,  P = 2(a+b)', desc: "Yuza va perimetr" },
+            { cat: 'Geometriya', title: 'Romb va parallelogramm', expr: 'S = a·h,  S_romb = ½·d₁·d₂', desc: "Diagonallar va balandlik" },
+            { cat: 'Geometriya', title: 'Trapetsiya yuzi', expr: 'S = ((a + b) / 2) · h', desc: "Asoslar o'rta arifmetigi × h" },
+            { cat: 'Geometriya', title: 'Aylana va doira', expr: 'L = 2πR,  S = πR²', desc: "π ≈ 3.14159" },
+            { cat: 'Geometriya', title: 'Sektor va yoy', expr: 'l = (πRα)/180°,  S = (πR²α)/360°', desc: "Markaziy burchak α" },
+            { cat: 'Geometriya', title: "Muntazam ko'pburchak", expr: 'Σ = 180°(n − 2),  α = 180°(n−2)/n', desc: "Ichki burchaklar yig'indisi" },
+            { cat: 'Geometriya', title: 'Kub va parallelepiped', expr: 'V_kub = a³,  V_par = a·b·c', desc: "Hajm formulalari" },
+            { cat: 'Geometriya', title: 'Prizma va piramida', expr: 'V_priz = S_asos·h,  V_pir = ⅓·S_asos·h', desc: "Fazoviy jismlar hajmi" },
+            { cat: 'Geometriya', title: 'Silindr', expr: 'V = πR²h,  S_yon = 2πRh', desc: "Hajm va yon sirt yuzasi" },
+            { cat: 'Geometriya', title: 'Konus', expr: 'V = ⅓·πR²h,  S_yon = πRl', desc: "l — yasovchi" },
+            { cat: 'Geometriya', title: 'Shar va sfera', expr: 'V = (4/3)πR³,  S = 4πR²', desc: "Hajm va sirt yuzasi" }
+        ];
+
+        let activeFormulaCat = 'Barchasi';
+        function renderFormulas() {
+            const q = (document.getElementById('formula-search').value || '').toLowerCase();
+            const filtered = FORMULAS.filter(f =>
+                (activeFormulaCat === 'Barchasi' || f.cat === activeFormulaCat) &&
+                (f.title.toLowerCase().includes(q) || f.expr.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q))
+            );
+            document.getElementById('formulas-grid').innerHTML = filtered.map(f => `
+                <div class="p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 hover:border-green-600 transition-colors bg-white dark:bg-[#111827] flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-green-400 mb-3">${f.cat}</span>
+                        <h4 class="text-base font-extrabold mb-2">${f.title}</h4>
+                        <div class="p-3 rounded-xl bg-neutral-950 text-green-400 font-mono text-sm font-bold text-center mb-3 break-words">${f.expr}</div>
+                    </div>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">${f.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.fcat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFormulaCat = btn.dataset.fcat;
+                document.querySelectorAll('.fcat-btn').forEach(b => {
+                    b.className = 'fcat-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-neutral-300 dark:border-neutral-700 cursor-pointer';
+                });
+                btn.className = 'fcat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-neutral-950 text-white dark:bg-green-600 cursor-pointer';
+                renderFormulas();
+            });
+        });
+        document.getElementById('formula-search').addEventListener('input', renderFormulas);
+
+        // --- KVADRAT TENGLAMA YECHUVCHI ---
+        document.getElementById('solve-quad-btn').addEventListener('click', () => {
+            const a = parseFloat(document.getElementById('quad-a').value);
+            const b = parseFloat(document.getElementById('quad-b').value);
+            const c = parseFloat(document.getElementById('quad-c').value);
+            const out = document.getElementById('quad-output');
+            if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+                out.innerHTML = `<span class="font-semibold">a ≠ 0 bo'lgan haqiqiy sonlarni kiriting.</span>`;
+                return;
+            }
+            const D = b * b - 4 * a * c;
+            let html = `<div class="font-bold">${a}x² ${b >= 0 ? '+' : '−'} ${Math.abs(b)}x ${c >= 0 ? '+' : '−'} ${Math.abs(c)} = 0</div>
+                        <div>1) Diskriminant: D = b² − 4ac = <span class="font-bold text-green-600 dark:text-green-400">${D}</span></div>`;
+            if (D > 0) {
+                const x1 = ((-b + Math.sqrt(D)) / (2 * a)).toFixed(3).replace(/\.?0+$/, '');
+                const x2 = ((-b - Math.sqrt(D)) / (2 * a)).toFixed(3).replace(/\.?0+$/, '');
+                html += `<div class="p-3 rounded-xl bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 font-bold text-green-700 dark:text-green-400">x₁ = ${x1} &nbsp;|&nbsp; x₂ = ${x2}</div>`;
+            } else if (D === 0) {
+                const x = (-b / (2 * a)).toFixed(3).replace(/\.?0+$/, '');
+                html += `<div class="p-3 rounded-xl bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 font-bold text-green-700 dark:text-green-400">x = ${x}</div>`;
+            } else {
+                html += `<div class="p-3 rounded-xl bg-neutral-200 dark:bg-neutral-800 font-bold">D < 0 — Haqiqiy ildizlar yo'q.</div>`;
+            }
+            out.innerHTML = html;
+        });
+
+        // --- FOIZ HISOBLAGICH ---
+        document.getElementById('calc-perc-btn').addEventListener('click', () => {
+            const num = parseFloat(document.getElementById('perc-num').value);
+            const val = parseFloat(document.getElementById('perc-val').value);
+            document.getElementById('perc-result').textContent = (isNaN(num) || isNaN(val)) ? '—' : ((num * val) / 100).toFixed(2).replace(/\.?0+$/, '');
+        });
+
+        // --- KALKULYATOR ---
+        let calcExp = '';
+        const calcDisplay = document.getElementById('calc-display');
+        const calcHistory = document.getElementById('calc-history');
+        document.querySelectorAll('.calc-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const v = btn.dataset.val;
+                if (v === 'C') { calcExp = ''; calcDisplay.value = '0'; calcHistory.textContent = ''; }
+                else if (v === '=') {
+                    try {
+                        if (!calcExp) return;
+                        calcHistory.textContent = calcExp + ' =';
+                        calcExp = String(Number(Function(`"use strict";return (${calcExp})`)().toFixed(6)));
+                        calcDisplay.value = calcExp;
+                    } catch { calcDisplay.value = 'Xato'; calcExp = ''; }
+                } else { calcExp += v; calcDisplay.value = calcExp; }
+            });
+        });
+
+        // Dastlabki chizish
+        renderTopics();
+        renderFormulas();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
